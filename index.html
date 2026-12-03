@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="LHP Teh">
+<meta name="apple-mobile-web-app-title" content="LHP Pabrik Teh">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
@@ -32,8 +32,8 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 /* tombol & pesan */
 .btn{position:fixed;z-index:30;border:1px solid var(--emas);background:var(--hijau);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 4px 14px #0005;text-decoration:none}
 #ins{right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);text-align:left;line-height:1.25}
-#ins .download-arrow{flex:0 0 auto;font-size:24px;line-height:1;animation:unduh 1s ease-in-out infinite}
-@keyframes unduh{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+#ins .download-arrow{flex:0 0 auto;color:var(--emas);font-size:36px;font-weight:800;line-height:1;text-shadow:0 2px 5px #0008;animation:unduh .8s ease-in-out infinite}
+@keyframes unduh{0%,100%{transform:translateY(-7px) scale(1)}50%{transform:translateY(7px) scale(1.18)}}
 #bantu{left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));background:#fffefa;color:#1c5d3c}
 #off{position:fixed;left:0;right:0;top:0;z-index:40;background:#7a1f1f;color:#fff;text-align:center;font:13px system-ui,sans-serif;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top))}
 #ios{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:#fffefa;color:#14291e;border:1px solid var(--emas);border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px #0005}
