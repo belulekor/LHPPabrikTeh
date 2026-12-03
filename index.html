@@ -31,7 +31,9 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #msg{min-height:20px;max-width:300px;text-align:center;color:#d7e6dc;font-size:13px}
 /* tombol & pesan */
 .btn{position:fixed;z-index:30;border:1px solid var(--emas);background:var(--hijau);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 4px 14px #0005;text-decoration:none}
-#ins{right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom))}
+#ins{right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);text-align:left;line-height:1.25}
+#ins .download-arrow{flex:0 0 auto;font-size:24px;line-height:1;animation:unduh 1s ease-in-out infinite}
+@keyframes unduh{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
 #bantu{left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));background:#fffefa;color:#1c5d3c}
 #off{position:fixed;left:0;right:0;top:0;z-index:40;background:#7a1f1f;color:#fff;text-align:center;font:13px system-ui,sans-serif;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top))}
 #ios{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:#fffefa;color:#14291e;border:1px solid var(--emas);border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px #0005}
@@ -50,7 +52,7 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 <iframe id="app" title="LHP Pabrik Teh" allow="fullscreen"></iframe>
 
 <div id="off" hidden>Tidak ada koneksi internet. Data akan dimuat setelah tersambung kembali.</div>
-<button id="ins" class="btn" type="button" hidden>Pasang aplikasi</button>
+<button id="ins" class="btn" type="button" hidden>Ingin tampilan lebih cepat, Pasang Aplikasi LHP Pabrik Teh <span class="download-arrow" aria-hidden="true">↓</span></button>
 <a id="bantu" class="btn" href="#" target="_blank" rel="noopener" hidden>Tidak tampil? Buka langsung</a>
 <div id="ios" hidden>Di iPhone/iPad: ketuk <b>Bagikan</b>, lalu <b>Tambah ke Layar Utama</b>. <a href="#" id="iosx">Tutup</a></div>
 
