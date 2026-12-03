@@ -1,7 +1,7 @@
 {
   "id": "./",
   "name": "LHP Pabrik Teh PTPN I Regional 2",
-  "short_name": "LHP Teh",
+  "short_name": "LHP Pabrik Teh",
   "description": "Laporan Harian Pabrik Teh PTPN I Regional 2",
   "lang": "id",
   "start_url": "./?src=pwa",
