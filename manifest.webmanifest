@@ -6,7 +6,7 @@
   "lang": "id",
   "start_url": "./?src=pwa",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#1c5d3c",
   "theme_color": "#1c5d3c",
