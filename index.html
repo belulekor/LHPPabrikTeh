@@ -6,6 +6,7 @@
 <title>LHP Pabrik Teh</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1c5d3c">
+<meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,6 +16,7 @@
 <style>
 :root{--hijau:#1c5d3c;--emas:#d8b24a;--krem:#fffefa;--latar:#f6f5ec}
 @media (prefers-color-scheme:dark){:root{--latar:#0b1a12}}
+/* --latar diganti otomatis mengikuti warna latar aplikasi LHP (terang/gelap) lewat pesan dari aplikasi */
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--latar);overflow:hidden}
 /* ruang aman (poni / bilah sistem) ditangani cangkang karena env() tidak diteruskan ke iframe */
@@ -73,8 +75,27 @@ var PESAN_LAMBAT_DETIK = 8;       /* pesan "server sedang dibangunkan" */
   function standalone() {
     return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   }
+  /* ---- warna bilah status & navigasi mengikuti tema aplikasi di dalam iframe ---- */
+  function terapkanTema(warna, gelap) {
+    if (!/^#[0-9a-f]{6}$/i.test(warna)) return;
+    document.documentElement.style.setProperty("--latar", warna);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
+    var baru = m.cloneNode(); baru.setAttribute("content", warna);       /* ganti elemen agar Chrome membaca ulang */
+    m.parentNode.replaceChild(baru, m);
+    document.documentElement.style.colorScheme = gelap ? "dark" : "light";
+    try { localStorage.setItem("lhp_tema_cangkang", warna + (gelap ? "d" : "l")); } catch (e) {}
+  }
+  var temaApp = null;
+  window.addEventListener("message", function (ev) {
+    var d = ev.data;
+    if (!d || d.lhp !== "tema") return;
+    if (!/(^https:\/\/script\.google\.com$)|(\.googleusercontent\.com$)/.test(ev.origin)) return;
+    temaApp = d; if (selesai) terapkanTema(d.warna, !!d.gelap);
+  });
   function tutupSplash() {
     if (selesai) return; selesai = true;
+    if (temaApp) terapkanTema(temaApp.warna, !!temaApp.gelap);
     var sisa = Math.max(0, 500 - (Date.now() - mulai));      /* tampil minimal 0,5 detik agar tidak berkedip */
     setTimeout(function () { spl.classList.add("off"); $("bantu").hidden = true; }, sisa);
   }
