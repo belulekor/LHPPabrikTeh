@@ -96,10 +96,18 @@ var PESAN_LAMBAT_DETIK = 8;       /* pesan "server sedang dibangunkan" */
   function tutupSplash() {
     if (selesai) return; selesai = true;
     if (temaApp) terapkanTema(temaApp.warna, !!temaApp.gelap);
+    try { localStorage.setItem("lhp_hari_buka", HARI); } catch (e) {}
     var sisa = Math.max(0, 500 - (Date.now() - mulai));      /* tampil minimal 0,5 detik agar tidak berkedip */
     setTimeout(function () { spl.classList.add("off"); $("bantu").hidden = true; }, sisa);
   }
 
+  /* buka ulang pada hari yang sama (WIB): tanpa layar pembuka, latar langsung mengikuti tema terakhir */
+  var HARI = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), kemarin = false;
+  try { kemarin = localStorage.getItem("lhp_hari_buka") === HARI; } catch (e) {}
+  if (ok && kemarin) {
+    try { var t = localStorage.getItem("lhp_tema_cangkang"); if (t) terapkanTema(t.slice(0, 7), t.charAt(7) === "d"); } catch (e) {}
+    spl.classList.add("off"); $("bantu").hidden = true;
+  }
   if (!ok) {
     msg.textContent = "Alamat Apps Script belum diatur. Buka index.html lalu isi APPS_SCRIPT_URL.";
   } else {

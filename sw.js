@@ -2,7 +2,7 @@
    Hanya menyimpan cangkang (halaman ini, manifest, ikon). Data aplikasi Apps Script TIDAK disimpan,
    dan permintaan ke alamat lain (script.google.com) tidak disentuh sama sekali.
    Setiap kali file cangkang diubah, NAIKKAN angka VERSI agar pengguna menerima pembaruan. */
-var VERSI = 'lhp-pwa-v3';
+var VERSI = 'lhp-pwa-v4';
 /* Domain github.io dipakai bersama aplikasi lain (mis. Input LHP Pabrik): hanya hapus cache berawalan 'lhp-pwa-' milik aplikasi ini. */
 var CANGKANG = ['./', 'index.html', 'manifest.webmanifest', 'offline.html',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-48.png'];
