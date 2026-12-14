@@ -13,6 +13,12 @@
 <meta name="apple-mobile-web-app-title" content="LHP Pabrik Teh">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+/* sebelum cat pertama: latar mengikuti tema terakhir; bila aplikasi dipakai <= 3 jam lalu, tampilkan kerangka (skeleton) alih-alih layar hijau */
+try{var _t=localStorage.getItem("lhp_tema_cangkang"),_b=+localStorage.getItem("lhp_buka_ts")||0,_r=document.documentElement;
+ if(_t)_r.style.setProperty("--latar",_t.slice(0,7));
+ if(Date.now()-_b<=3*36e5)_r.classList.add("sk")}catch(e){}
+</script>
 <style>
 :root{--hijau:#1c5d3c;--emas:#d8b24a;--krem:#fffefa;--latar:#f6f5ec}
 @media (prefers-color-scheme:dark){:root{--latar:#0b1a12}}
@@ -40,6 +46,21 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #off{position:fixed;left:0;right:0;top:0;z-index:40;background:#7a1f1f;color:#fff;text-align:center;font:13px system-ui,sans-serif;padding:6px 10px;padding-top:calc(6px + env(safe-area-inset-top))}
 #ios{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;background:#fffefa;color:#14291e;border:1px solid var(--emas);border-radius:12px;padding:10px 12px;font:13px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px #0005}
 [hidden]{display:none !important}
+/* kerangka pemuatan untuk buka ulang <= 3 jam */
+#spl .skel{display:none;width:100%;max-width:560px;padding:14px;box-sizing:border-box;align-self:flex-start}
+html.sk #spl{background:var(--latar);justify-content:flex-start;align-items:center;gap:0}
+html.sk #spl>img,html.sk #spl>b,html.sk #spl>.bar,html.sk #spl>#msg{display:none}
+html.sk #spl .skel{display:block}
+.skel .r{display:flex;gap:10px;margin-bottom:12px}
+.skel i{display:block;border-radius:12px;background:#8a8a8a30;position:relative;overflow:hidden}
+.skel i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff22,transparent);transform:translateX(-100%);animation:kilau 1.3s ease-in-out infinite}
+@keyframes kilau{to{transform:translateX(100%)}}
+.skel .h{height:34px;flex:1}.skel .sq{width:36px;height:34px}
+.skel .f{height:46px;flex:1}.skel .c{height:30px;width:84px;border-radius:16px}.skel .p{height:44px;width:46px}
+.skel .k{height:64px;flex:1}.skel .l{height:70px;flex:1}
+#skmsg{font:13px system-ui,sans-serif;opacity:.7;text-align:center;margin-top:6px;color:var(--hijau)}
+@media (prefers-color-scheme:dark){#skmsg{color:var(--emas)}}
+@media (prefers-reduced-motion:reduce){.skel i::after{animation:none}}
 </style>
 </head>
 <body>
@@ -49,6 +70,16 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
   <b>LHP Pabrik Teh</b>
   <div class="bar"><i></i></div>
   <div id="msg">Memuat aplikasi…</div>
+  <div class="skel" aria-hidden="true">
+    <div class="r"><i class="h"></i><i class="sq"></i><i class="sq"></i></div>
+    <div class="r"><i class="f"></i></div>
+    <div class="r"><i class="f"></i><i class="f"></i></div>
+    <div class="r"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+    <div class="r"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i></div>
+    <div class="r"><i class="k"></i><i class="k"></i></div>
+    <div class="r"><i class="l"></i></div><div class="r"><i class="l"></i></div><div class="r"><i class="l"></i></div>
+    <div id="skmsg" hidden>Memuat… server sedang dibangunkan</div>
+  </div>
 </div>
 
 <iframe id="app" title="LHP Pabrik Teh" allow="fullscreen"></iframe>
@@ -93,28 +124,26 @@ var PESAN_LAMBAT_DETIK = 8;       /* pesan "server sedang dibangunkan" */
     if (!/(^https:\/\/script\.google\.com$)|(\.googleusercontent\.com$)/.test(ev.origin)) return;
     temaApp = d; if (selesai) terapkanTema(d.warna, !!d.gelap);
   });
+  /* stempel waktu pemakaian terakhir (dibaca saat dibuka lagi untuk memilih skeleton atau layar hijau) */
+  function stempel() { try { localStorage.setItem("lhp_buka_ts", String(Date.now())); } catch (e) {} }
+  document.addEventListener("visibilitychange", function () { if (selesai) stempel(); });
+  window.addEventListener("pagehide", function () { if (selesai) stempel(); });
+  setInterval(function () { if (selesai && !document.hidden) stempel(); }, 5 * 60 * 1000);
   function tutupSplash() {
     if (selesai) return; selesai = true;
     if (temaApp) terapkanTema(temaApp.warna, !!temaApp.gelap);
-    try { localStorage.setItem("lhp_hari_buka", HARI); } catch (e) {}
-    var sisa = Math.max(0, 500 - (Date.now() - mulai));      /* tampil minimal 0,5 detik agar tidak berkedip */
+    stempel();
+    var sisa = document.documentElement.classList.contains("sk") ? 150 : Math.max(0, 500 - (Date.now() - mulai));      /* layar hijau tampil minimal 0,5 detik agar tidak berkedip */
     setTimeout(function () { spl.classList.add("off"); $("bantu").hidden = true; }, sisa);
   }
 
-  /* buka ulang pada hari yang sama (WIB): tanpa layar pembuka, latar langsung mengikuti tema terakhir */
-  var HARI = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10), kemarin = false;
-  try { kemarin = localStorage.getItem("lhp_hari_buka") === HARI; } catch (e) {}
-  if (ok && kemarin) {
-    try { var t = localStorage.getItem("lhp_tema_cangkang"); if (t) terapkanTema(t.slice(0, 7), t.charAt(7) === "d"); } catch (e) {}
-    spl.classList.add("off"); $("bantu").hidden = true;
-  }
   if (!ok) {
     msg.textContent = "Alamat Apps Script belum diatur. Buka index.html lalu isi APPS_SCRIPT_URL.";
   } else {
     $("bantu").href = APPS_SCRIPT_URL;
     frame.addEventListener("load", tutupSplash);
     frame.src = APPS_SCRIPT_URL;
-    setTimeout(function () { if (!selesai) msg.textContent = "Server sedang dibangunkan. Kunjungan pertama setelah lama tidak dibuka bisa sampai 30 detik."; }, PESAN_LAMBAT_DETIK * 1000);
+    setTimeout(function () { if (!selesai) { msg.textContent = "Server sedang dibangunkan. Kunjungan pertama setelah lama tidak dibuka bisa sampai 30 detik."; $("skmsg").hidden = false; } }, PESAN_LAMBAT_DETIK * 1000);
     setTimeout(function () { if (!selesai) $("bantu").hidden = false; }, BANTU_SETELAH_DETIK * 1000);
     setTimeout(tutupSplash, 45000);                          /* jaring pengaman: jangan menutup layar selamanya */
   }
