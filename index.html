@@ -50,16 +50,18 @@ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-i
 #spl .skel{display:none;width:100%;max-width:560px;padding:14px;box-sizing:border-box;align-self:flex-start}
 html.sk #spl{background:var(--latar);justify-content:flex-start;align-items:center;gap:0}
 html.sk #spl>img,html.sk #spl>b,html.sk #spl>.bar,html.sk #spl>#msg{display:none}
-html.sk #spl .skel{display:block}
+html.sk #spl .skel.hp{display:block}
+@media (min-width:900px){html.sk #spl .skel.hp{display:none}html.sk #spl .skel.lp{display:block;max-width:none}}
 .skel .r{display:flex;gap:10px;margin-bottom:12px}
 .skel i{display:block;border-radius:12px;background:#8a8a8a30;position:relative;overflow:hidden}
 .skel i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff22,transparent);transform:translateX(-100%);animation:kilau 1.3s ease-in-out infinite}
 @keyframes kilau{to{transform:translateX(100%)}}
 .skel .h{height:34px;flex:1}.skel .sq{width:36px;height:34px}
 .skel .f{height:46px;flex:1}.skel .c{height:30px;width:84px;border-radius:16px}.skel .p{height:44px;width:46px}
+.skel i.th{background:#1c5d3c55}
 .skel .k{height:64px;flex:1}.skel .l{height:70px;flex:1}
-#skmsg{font:13px system-ui,sans-serif;opacity:.7;text-align:center;margin-top:6px;color:var(--hijau)}
-@media (prefers-color-scheme:dark){#skmsg{color:var(--emas)}}
+#skmsg,#skmsg2{font:13px system-ui,sans-serif;opacity:.7;text-align:center;margin-top:6px;color:var(--hijau)}
+@media (prefers-color-scheme:dark){#skmsg,#skmsg2{color:var(--emas)}}
 @media (prefers-reduced-motion:reduce){.skel i::after{animation:none}}
 </style>
 </head>
@@ -70,7 +72,7 @@ html.sk #spl .skel{display:block}
   <b>LHP Pabrik Teh</b>
   <div class="bar"><i></i></div>
   <div id="msg">Memuat aplikasi…</div>
-  <div class="skel" aria-hidden="true">
+  <div class="skel hp" aria-hidden="true">
     <div class="r"><i class="h"></i><i class="sq"></i><i class="sq"></i></div>
     <div class="r"><i class="f"></i></div>
     <div class="r"><i class="f"></i><i class="f"></i></div>
@@ -79,6 +81,15 @@ html.sk #spl .skel{display:block}
     <div class="r"><i class="k"></i><i class="k"></i></div>
     <div class="r"><i class="l"></i></div><div class="r"><i class="l"></i></div><div class="r"><i class="l"></i></div>
     <div id="skmsg" hidden>Memuat… server sedang dibangunkan</div>
+  </div>
+  <div class="skel lp" aria-hidden="true">
+    <div class="r"><i style="flex:0 0 150px;height:50px"></i><i style="flex:0 0 290px;height:56px"></i><i style="flex:0 0 190px;height:56px"></i><i style="flex:0 0 190px;height:56px"></i><i style="flex:1;height:56px"></i><i style="flex:0 0 72px;height:56px"></i><i style="flex:0 0 56px;height:56px"></i></div>
+    <div class="r"><i style="flex:1;height:52px"></i><i style="flex:0 0 330px;height:52px"></i><i style="flex:0 0 72px;height:52px"></i></div>
+    <div class="r"><i class="th" style="flex:1;height:50px"></i></div>
+    <div class="r"><i style="flex:1;height:36px"></i></div><div class="r"><i style="flex:1;height:36px"></i></div><div class="r"><i style="flex:1;height:36px"></i></div>
+    <div class="r"><i style="flex:1;height:36px"></i></div><div class="r"><i style="flex:1;height:36px"></i></div><div class="r"><i style="flex:1;height:36px"></i></div>
+    <div class="r"><i style="flex:1;height:36px"></i></div><div class="r"><i style="flex:1;height:36px"></i></div>
+    <div id="skmsg2" hidden>Memuat… server sedang dibangunkan</div>
   </div>
 </div>
 
@@ -143,7 +154,7 @@ var PESAN_LAMBAT_DETIK = 8;       /* pesan "server sedang dibangunkan" */
     $("bantu").href = APPS_SCRIPT_URL;
     frame.addEventListener("load", tutupSplash);
     frame.src = APPS_SCRIPT_URL;
-    setTimeout(function () { if (!selesai) { msg.textContent = "Server sedang dibangunkan. Kunjungan pertama setelah lama tidak dibuka bisa sampai 30 detik."; $("skmsg").hidden = false; } }, PESAN_LAMBAT_DETIK * 1000);
+    setTimeout(function () { if (!selesai) { msg.textContent = "Server sedang dibangunkan. Kunjungan pertama setelah lama tidak dibuka bisa sampai 30 detik."; $("skmsg").hidden = false; $("skmsg2").hidden = false; } }, PESAN_LAMBAT_DETIK * 1000);
     setTimeout(function () { if (!selesai) $("bantu").hidden = false; }, BANTU_SETELAH_DETIK * 1000);
     setTimeout(tutupSplash, 45000);                          /* jaring pengaman: jangan menutup layar selamanya */
   }
